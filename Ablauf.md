@@ -1,6 +1,6 @@
 # Ideenfindung
 
-Nachdem wir uns in der Stunde unsere generelle Idee eines Mario-like Platformers ausgesucht hatten, haben wir uns ein paar Tage später in einem Online-Meeting getroffen, und zunächst alle Ideen die wir für das Spiel hatten zusammengetragen (￼￼gameideen.txt￼￼￼￼￼￼￼￼￼)
+Nachdem wir uns in der Stunde unsere generelle Idee eines Mario-like Platformers ausgesucht hatten, haben wir uns ein paar Tage später in einem Online-Meeting getroffen, und zunächst alle Ideen die wir für das Spiel hatten zusammengetragen ([gameideen.txt](https://github.com/crispy-caesi/super-nightfort-2d/commit/d38121a216b5abbd709623461c339e0bd187e0a4))
 
 ​# Rollenverteilung
 
@@ -11,9 +11,9 @@ Nachdem die Spielidee fest stand, haben wir die Rollenverteilung in Angriff geno
 
 Als wir unsere Idee eines 2d Platformers gefunden hatten, wussten wir, dass wir uns viel vorgenommen hatten, und fingen so auch schon ziemlich früh - Mitte Dezember an.
 
-Wir entschieden uns für die Bibliothek ￼￼pygame￼￼, da wir wussten, dass wir keine Chance hatten, unser komplettes Spiel von Grund auf mit allem Backend zu programmieren. ￼￼pygame￼￼ ist die größte Bibliothek für Spielentwicklung, also war das unsere letztendliche Wahl.
+Wir entschieden uns für die Bibliothek `pygame`, da wir wussten, dass wir keine Chance hatten, unser komplettes Spiel von Grund auf mit allem Backend zu programmieren. `pygame` ist die größte Bibliothek für Spielentwicklung, also war das unsere letztendliche Wahl.
 
-Collin hat gleich zu beginn angefangen, die ersten Sprites zu erstellen. Währenddessen hat sich Jason auch schon mit dem ersten Game-Code beschäftigt und zunächst ein Sample Projekt eines sehr primitivem Platformers in unser Projekt eingefügt, an welchem wir unsere ersten Erfahrungen mit ￼￼pygame￼￼ gesammelt haben.
+Collin hat gleich zu beginn angefangen, die ersten Sprites zu erstellen. Währenddessen hat sich Jason auch schon mit dem ersten Game-Code beschäftigt und zunächst ein Sample Projekt eines sehr primitivem Platformers in unser Projekt eingefügt, an welchem wir unsere ersten Erfahrungen mit `pygame` gesammelt haben.
 
 Für die restliche Entwicklungszeit haben wir dann auch die placeholder-Sprites benutzt, welche Jason hier eingefügt hat.
 
