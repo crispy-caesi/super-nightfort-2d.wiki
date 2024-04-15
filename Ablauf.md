@@ -2,6 +2,7 @@
 
 Nachdem wir uns in der Stunde unsere generelle Idee eines Mario-like Platformers ausgesucht hatten, haben wir uns ein paar Tage später in einem Online-Meeting getroffen, und zunächst alle Ideen die wir für das Spiel hatten zusammengetragen ([gameideen.txt](https://github.com/crispy-caesi/super-nightfort-2d/commit/d38121a216b5abbd709623461c339e0bd187e0a4))
 
+
 ​# Rollenverteilung
 
 Nachdem die Spielidee fest stand, haben wir die Rollenverteilung in Angriff genommen. Wir haben uns für Jason und Frederick als Hauptentwickler entschieden, Jason hatte schon viel Programmiererfahrung, und Frederick hatte auch schon ein bisschen persönlich mit Python experimentiert, und wollte gerne noch etwas Erfahrung sammeln. Mehr als 2 Leute an die gleichen Dateien zu setzen hat unserer Meinung nach keinen Sinn gemacht, also habe ich (Jasper) die SCRUM-Master Rolle besetzt, welche ja auch von jemandem der schon etwas mehr Kontakt mit Programmierprojekten hat profitiert, um Dinge etwas besser abzuschätzen und leiten zu können. Collin und Duc haben die etwas weniger programmiernahen aber dennoch sehr wichtigen Grafikdesigner Positionen besetzt, und uns so mit auch viel Arbeit mit Qualitativ sehr guten Pixelgrafiken versorgt.
