@@ -8,5 +8,5 @@ Es gibt 3 Abschnitte des Wikis
 
 - **[Ablauf](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Ablauf)** der Ablauf unseres Projektes, Probleme die aufgetreten sind, und warum wir manche Entscheidungen getroffen haben
 - **[Funktionsweise](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Funktionsweise)** beschreibt den Aufbau der Codebase, wie der Code funktioniert
-- **[Wichtige Begriffe]()** erklärt neue Begriffe, hauptsächlich durch unsere Verwendung der uns neuen Bibliothek [pygame](https://www.pygame.org/docs/)
+- **[Wichtige Begriffe](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe)** erklärt neue Begriffe, hauptsächlich durch unsere Verwendung der uns neuen Bibliothek [pygame](https://www.pygame.org/docs/)
 
