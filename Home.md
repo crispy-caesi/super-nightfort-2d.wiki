@@ -1,3 +1,5 @@
+# THIS IS STILL A WORK IN PROGRESS
+
 Welcome to the super-nightfort-2d wiki!
 
 We currently only provide a German version of our wiki, as this is part of a school project of a German school.
