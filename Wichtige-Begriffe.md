@@ -17,8 +17,7 @@ Objekt, auf mit welchem Bilder dargestellt werden können.
 
 **Wichtige Methoden**:
 
-**blit**
-Zeichnet ein Bild oder eine `Surface` auf eine andere
+- **blit** zeichnet ein Bild oder eine `Surface` auf eine andere
 
 [pygame docs](https://www.pygame.org/docs/ref/surface.html)
 
