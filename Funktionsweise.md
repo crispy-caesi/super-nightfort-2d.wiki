@@ -49,7 +49,8 @@ Dann werden ein paar mehrmals verwendete Methoden definiert:
 
 ### Knöpfe
 
-Eine Methode, um Knöpfe zu erstellen. Als Eingabeparameter nimmt sie: 
+Eine Methode, um Knöpfe zu erstellen. 
+Als Eingabeparameter nimmt sie: 
 - **einen Dateipfad** für ein Bild, welches auf dem Knopf angezeigt wird (Bild statt Text für Bessere Designmöglichkeiten)
 - **X und Y Koordinaten** ausgehend von der oberen Rechten Ecke (es wird positiv von da aus gezählt)
 
@@ -80,21 +81,11 @@ def drawButton(self, __buttonImagePath, __buttonOffsetX, __buttonOffsetY):
     # returns the coordinates of the rect to test for interactions
     return self.__buttonRect
 ```
-
-Eine Methode für das Hintergrundbild der verschiedenen Menüs
-```python
-def drawBackground(self, __backgroundImagePath):
-    """
-    Method to blit a background image onto the screen with a given path.
-    """
-
-    # uses the given path to draw the background
-    __background = pygame.image.load(__backgroundImagePath)
-    __background = pygame.transform.scale(__back
-```
-
 ### Menühintergründe
-Und eine Methode, um ein Bild auf ein anderes zu packen, für die Generation von Knopfbildern benötigt
+
+Eine Methode für das Hintergrundbild der verschiedenen Menüs.
+Skaliert ein Bild eines angegebenes Dateipfades und gibt es an das [Display](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#display) weiter. 
+
 ```python
 def drawBackground(self, __backgroundImagePath):
     """
@@ -107,8 +98,24 @@ def drawBackground(self, __backgroundImagePath):
     self.__screen.blit(__background, (0, 0))
 ```
 
+
+Eine Methode, um ein Bild auf ein anderes zu malen, für die Generation von er Bilder für die Knöpfe der Charakterauswahl benötigt.
+Nimmt die Dateipfade der beiden Bilder entgegen, sowie einen Namen für das neue Bild.
+```python
+def mergeImage(self, __imageTopPath, __imageBottomPath, __newImageName):
+    """
+    Method to merge two images to create a single image
+    """
+    
+    __imageTop = Image.open(__imageTopPath)
+    __imageBottom = Image.open(__imageBottomPath)
+    __imageBottom.paste(__imageTop, (0,0))#, mask = __imageTop)
+    __imageBottom.save(__newImageName)
+```
+
 ## Menüs
 
-Die verschiedenen Menüs haben immer ein Hintergrund Bild wie in [Menühintergründe](#Menühintergründe) beschrieben
+Die verschiedenen Menüs haben immer ein Hintergrundbild wie in [Menühintergründe](#Menühintergründe) beschrieben
+
 
 
