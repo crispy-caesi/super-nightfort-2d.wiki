@@ -98,6 +98,7 @@ def drawBackground(self, __backgroundImagePath):
     self.__screen.blit(__background, (0, 0))
 ```
 
+### Bildkombination
 
 Eine Methode, um ein Bild auf ein anderes zu malen, für die Generation von er Bilder für die Knöpfe der Charakterauswahl benötigt.
 Nimmt die Dateipfade der beiden Bilder entgegen, sowie einen Namen für das neue Bild.
@@ -114,8 +115,233 @@ def mergeImage(self, __imageTopPath, __imageBottomPath, __newImageName):
 ```
 
 ## Menüs
+Jedes Menü besteht aus einer `drawMenu` Prozedur und einer `MenuLoop` Funktion. In der `drawMenu` Prozedur werden jeweils der [Hintergrund](#Menühintergründe) und die [Knöpfe](#Knöpfe) auf den Bildschirm gemalt und angezeigt. Die `MenuLoop` behandelt alle Mausklicks und Tastaturinputs via [Inputs.py](#Inputs.py).
 
-Die verschiedenen Menüs haben immer ein Hintergrundbild wie in [Menühintergründe](#Menühintergründe) beschrieben
+Die 3 Menüs die es gibt sind:
+
+- [Main Menu](#main-menu)
+- [Level Menu](#level-menu)
+- [Character Menu](#character-menu)
+
+### Main Menu
+Das Hauptmenü hat zwei Knöpfe:
+- einen Knopf, um das Spiel zu Schließen
+- einen Knopf, um das Spiel zu spielen -> als nächstes das Level auszuwählen
+
+Außerdem kann man man `Esc` auf der Tastatur drücken, um das Spiel zu verlassen. Da man in allen anderen Menüs und dem Spiel selbst mit Esc zurück kommt, ermöglicht dies mit dem Spammen von `Esc` das Spiel gänzlich zu verlassen.
+
+```python
+def drawMainMenu(self):
+    """
+    Method to fully initate the creation of the main menu.
+    """
+
+    pygame.display.set_caption("super main menu")
+
+    # loads in the objects and draws the main menu
+    self.drawBackground("sprites/placeholder/mainmenu.png")
+    self.__buttonPlayRect = self.drawButton("sprites/placeholder/buttonplay.png", 150, 0)
+    self.__buttonQuitRect = self.drawButton("sprites/placeholder/buttonquit.png", -150, 0)
+    pygame.display.flip()
+
+def mainMenuLoop(self):
+    """
+    Loop used for the main menu. Returns "levelmenu" or "quit" on specific input, otherwise returns "mainmenu".
+    """
+
+    # frame and input update
+    self.drawMainMenu()
+    self.__keyInput.getInput()
+    self.__mousePosition = pygame.mouse.get_pos()
+
+    # input check
+    if self.__keyInput.keymouseleft:
+
+        if self.__buttonPlayRect.collidepoint(self.__mousePosition):
+            self.__keyInput.keymouseleft = False
+            return "levelmenu"
+    
+        if self.__buttonQuitRect.collidepoint(self.__mousePosition):
+            return "quit"
+        
+    if self.__keyInput.keyescape: # thats the RAGEQUIT button :D
+        return "quit"
+
+    # no input --> reinitialises own loop
+    self.__clock.tick(30)
+    return "mainmenu"
+```
+
+### Level Menu
+
+Das Levelmenu kann soviele Knöpfe haben, wie man Level hinzufügt. Die jeweiligen Knöpfe werden die Variablen für die Dateipfade der Leveldatei sowie dessen Hintergrundbild auf das entsprechende Level setzen. Anschließend wird man in das [Character Menu](#character-menu) geleitet.
+
+Außerdem kann man man `Esc` auf der Tastatur drücken, zurück zum [Main Menu](#main-menu) zu kommen. Da man in allen anderen Menüs und dem Spiel selbst mit Esc zurück kommt, ermöglicht dies mit dem Spammen von `Esc` das Spiel gänzlich zu verlassen.
+
+
+```python
+def drawLevelMenu(self):
+    """
+    Method to fully initate the creation of the level menu.
+    """
+
+    pygame.display.set_caption("super level menu")
+
+    # loads in the objects and draws the level menu
+    self.drawBackground("sprites/placeholder/levelmenu.png")
+    self.__level_1_Rect = self.drawButton("sprites/placeholder/level1.png", 250, 500)
+    pygame.display.flip()
+
+def levelMenuLoop(self):
+    """
+    Loop used for the level menu. Returns "levelmenu" or "mainmenu" on specific input, otherwise returns "levelmenu".
+    """
+
+    # frame and input update
+    self.drawLevelMenu()
+    self.__keyInput.getInput()
+    self.__mousePosition = pygame.mouse.get_pos()
+
+    # input check
+    if self.__keyInput.keyescape:
+        self.__keyInput.keyescape = False
+        return "mainmenu"
+
+    if self.__keyInput.keymouseleft and self.__level_1_Rect.collidepoint(self.__mousePosition):
+        self.__currentLevel = "sprites/placeholder/level2.csv"
+        self.__currentLevelBackground = "sprites/placeholder/level1background.png"
+        self.__keyInput.keymouseleft = False
+        return "charactermenu"
+    
+    # no input --> reinitialises own loop
+    self.__clock.tick(30)
+    return "levelmenu"
+```
+
+
+### Character Menu
+
+Das Charaktermenu kann soviele Knöpfe haben, wie man Charaktere hinzufügt. In diesem Fall wird auch noch die [Bildkombinationsfunkton](#Bildkombination) angewendet, um das Charakter Bild auf ein [Knopfhintergrundbild](https://github.com/crispy-caesi/super-nightfort-2d/blob/main/sprites/icons/character_background.gif) zu Malen. Die jeweiligen Knöpfe werden die Variablen für die Dateipfade der verschiedenen Sprites für die [Character States](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#character-states) des entsprechenden Charakters setzen. Anschließend wird man in das [Spiel](#game-loop) geleitet.
+
+
+Außerdem kann man man `Esc` auf der Tastatur drücken, zurück zum [Level Menu](#level-menu) zu kommen. Da man in allen anderen Menüs und dem Spiel selbst mit Esc zurück kommt, ermöglicht dies mit dem Spammen von `Esc` das Spiel gänzlich zu verlassen.
+
+```python
+def drawCharacterMenu(self):
+    """
+    Method to fully initate the creation of the character menu.
+    """
+
+    pygame.display.set_caption("super character menu")
+
+    # loads in the objects and draws the level menu
+    self.drawBackground("sprites/placeholder/mainmenu.png") # replace with new sprite
+
+    # button for the Fich
+    self.mergeImage("sprites/characters/fich/fich.gif","sprites/icons/character_background.gif","sprites/characters/fich/buttonImage.gif")
+    self.__buttonFichRect = self.drawButton("sprites/characters/fich/buttonImage.gif", 250, 500)
+
+    # button for the Meister Wu
+    self.mergeImage("sprites/characters/wu/wu.gif","sprites/icons/character_background.gif","sprites/characters/wu/buttonImage.gif")
+    self.__buttonWuRect = self.drawButton("sprites/characters/wu/buttonImage.gif", 250, 250)
+
+    # button for the Amogus
+    self.mergeImage("sprites/characters/amogus/amogus_image.gif","sprites/icons/character_background.gif","sprites/characters/amogus/buttonImage.gif")
+    self.__buttonAmogusRect = self.drawButton("sprites/characters/amogus/buttonImage.gif", 250, 0)
+
+    # button for the Pacman
+    self.mergeImage("sprites/characters/pacman/pacman_image.gif","sprites/icons/character_background.gif","sprites/characters/pacman/buttonImage.gif")
+    self.__buttonPacmanRect = self.drawButton("sprites/characters/pacman/buttonImage.gif", 250, -250)
+
+    # button for the Po
+    self.mergeImage("sprites/characters/po/po.gif","sprites/icons/character_background.gif","sprites/characters/po/buttonImage.gif")
+    self.__buttonPoRect = self.drawButton("sprites/characters/po/buttonImage.gif", 250, -500)
+    pygame.display.flip()
+
+def characterMenuLoop(self):
+    """
+    Loop used for the character menu. Returns "gameloop" or "levelmenu" on specific input, otherwise returns "charactermenu".
+    """
+
+    # frame and input update
+    self.drawCharacterMenu()
+    self.__keyInput.getInput()
+    self.__mousePosition = pygame.mouse.get_pos()
+
+    # input check
+    if self.__keyInput.keyescape:
+        self.__keyInput.keyescape = False
+        return "levelmenu"
+    
+    if self.__keyInput.keymouseleft and self.__buttonWuRect.collidepoint(self.__mousePosition):
+        self.__currentCharacterSkin = "sprites/characters/wu/wu_image.gif"
+        self.__death_path =  "sprites/characters/wu/wu_death.gif"
+        self.__jump_path = "sprites/characters/wu/wu_jump.gif"
+        self.__keyInput.keymouseleft = False
+        return "gameloop"
+    
+    if self.__keyInput.keymouseleft and self.__buttonFichRect.collidepoint(self.__mousePosition):
+        self.__currentCharacterSkin = "sprites/characters/fich/fich_image.gif"
+        self.__death_path =  "sprites/characters/fich/fich_death.gif"
+        self.__jump_path = "sprites/characters/fich/fich_jump.gif"
+        self.__keyInput.keymouseleft = False
+        return "gameloop"
+    
+    if self.__keyInput.keymouseleft and self.__buttonAmogusRect.collidepoint(self.__mousePosition):
+        self.__currentCharacterSkin = "sprites/characters/amogus/amogus_image.gif"
+        self.__death_path =  "sprites/characters/amogus/amogus_death.gif"
+        self.__jump_path = "sprites/characters/amogus/amogus_jump.gif"
+        self.__keyInput.keymouseleft = False
+        return "gameloop"
+    
+    if self.__keyInput.keymouseleft and self.__buttonPacmanRect.collidepoint(self.__mousePosition):
+        self.__currentCharacterSkin = "sprites/characters/pacman/pacman_image.gif"
+        self.__death_path =  "sprites/characters/pacman/pacman_death.gif"
+        self.__jump_path = "sprites/characters/pacman/pacman_jump.gif"
+        self.__keyInput.keymouseleft = False
+        return "gameloop"
+    
+    if self.__keyInput.keymouseleft and self.__buttonPoRect.collidepoint(self.__mousePosition):
+        self.__currentCharacterSkin = "sprites/characters/po/po_image.gif"
+        self.__death_path =  "sprites/characters/po/po_death.gif"
+        self.__jump_path = "sprites/characters/po/po_jump.gif"
+        self.__keyInput.keymouseleft = False
+        return "gameloop"
+    
+    # no input --> reinitialises own loop
+    self.__clock.tick(30)
+    return "charactermenu"
+```
+
+### Game Loop
+
+Loop für das eigentliche Spiel, ruft [Game.py](#game.py) auf und übergibt vorher gesetze Werte wie Level und Charakter Dateipfade.
+
+```python
+def gameLoop(self):
+    """
+    Loop used for the game. Returns "pausemenu" on specific input, otherwise runs indefinetly.
+    """
+
+    # loop
+    self.__mainLoop = Game(
+        self.__screenResolution,
+        self.__currentLevel,
+        self.__currentLevelBackground,
+        self.__currentCharacterSkin,
+        self.__death_path,
+        self.__jump_path)
+    
+    self.__mainLoop.running(self.__screen)
+    return "mainmenu" #TODO replace mainmenu with pausemenu in this instance
+```
+
+
+# Game.py
+
+
+# Inputs.py
+
 
 
 
