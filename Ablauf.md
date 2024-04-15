@@ -1,0 +1,23 @@
+# Ideenfindung
+
+Nachdem wir uns in der Stunde unsere generelle Idee eines Mario-like Platformers ausgesucht hatten, haben wir uns ein paar Tage später in einem Online-Meeting getroffen, und zunächst alle Ideen die wir für das Spiel hatten zusammengetragen (￼￼gameideen.txt￼￼￼￼￼￼￼￼￼)
+
+​# Rollenverteilung
+
+Nachdem die Spielidee fest stand, haben wir die Rollenverteilung in Angriff genommen. Wir haben uns für Jason und Frederick als Hauptentwickler entschieden, Jason hatte schon viel Programmiererfahrung, und Frederick hatte auch schon ein bisschen persönlich mit Python experimentiert, und wollte gerne noch etwas Erfahrung sammeln. Mehr als 2 Leute an die gleichen Dateien zu setzen hat unserer Meinung nach keinen Sinn gemacht, also habe ich (Jasper) die SCRUM-Master Rolle besetzt, welche ja auch von jemandem der schon etwas mehr Kontakt mit Programmierprojekten hat profitiert, um Dinge etwas besser abzuschätzen und leiten zu können. Collin und Duc haben die etwas weniger programmiernahen aber dennoch sehr wichtigen Grafikdesigner Positionen besetzt, und uns so mit auch viel Arbeit mit Qualitativ sehr guten Pixelgrafiken versorgt.
+
+
+# Beginn
+
+Als wir unsere Idee eines 2d Platformers gefunden hatten, wussten wir, dass wir uns viel vorgenommen hatten, und fingen so auch schon ziemlich früh - Mitte Dezember an.
+
+Wir entschieden uns für die Bibliothek ￼￼pygame￼￼, da wir wussten, dass wir keine Chance hatten, unser komplettes Spiel von Grund auf mit allem Backend zu programmieren. ￼￼pygame￼￼ ist die größte Bibliothek für Spielentwicklung, also war das unsere letztendliche Wahl.
+
+Collin hat gleich zu beginn angefangen, die ersten Sprites zu erstellen. Währenddessen hat sich Jason auch schon mit dem ersten Game-Code beschäftigt und zunächst ein Sample Projekt eines sehr primitivem Platformers in unser Projekt eingefügt, an welchem wir unsere ersten Erfahrungen mit ￼￼pygame￼￼ gesammelt haben.
+
+Für die restliche Entwicklungszeit haben wir dann auch die placeholder-Sprites benutzt, welche Jason hier eingefügt hat.
+
+
+# Programmierung
+
+Die nächsten Wochen haben sich Frederick und Jason langsam den Code angeignet. Am 27. Dezember haben sich Jason und Frederick getroffen und den ganzen Code nocheinmal von Grund auf neu geschrieben, das lag einerseits an einem Problem mit der Kamera bei dem kopierten Code davor, aber wir wollten natürlich auch eigentlich komplett unseren eigenen Code für dieses Projekt benutzen, also der vorherige Code war von Anfangan eher zum lernen gedacht. 
