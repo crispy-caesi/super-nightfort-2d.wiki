@@ -54,7 +54,7 @@ Als Eingabeparameter nimmt sie:
 - **einen Dateipfad** für ein Bild, welches auf dem Knopf angezeigt wird (Bild statt Text für Bessere Designmöglichkeiten)
 - **X und Y Koordinaten** ausgehend von der oberen Rechten Ecke (es wird positiv von da aus gezählt)
 
-Sie zeichnet dann, den gewünschen Knopf auf den Bildschirm und gibt das `Rect`
+Sie zeichnet dann, den gewünschen Knopf auf den Bildschirm und gibt das [Rect](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect)
 ```python
 def drawButton(self, __buttonImagePath, __buttonOffsetX, __buttonOffsetY):
     """
