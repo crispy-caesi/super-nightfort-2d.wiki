@@ -339,6 +339,120 @@ def gameLoop(self):
 
 # Game.py
 
+In der `Game.py` findet man die `Game` Klasse, welche die verschiedensten Teile wie Map, Spieler, aber auch Musik verbindet, damit das Spiel spielbar ist.
+### Game Init
+In der `__init__` werden zunächst ein paar Standartwerte für z. B. den Musik-Player, und die von der [Game Loop](#game-loop) übergebenen Werte gesetzt.
+
+Zusätzlich wird aber auch die [TileMap](#tilemap.py) geladen. 
+
+# TileMap.py
+
+Mehr Informationen zu `TileMaps` können unter [TileMap](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#tilemap) gefunden werden
+
+`TileMap.py` stellt 3 Klassen zur Verfügung:
+- [Tile](#tile)
+- [TileMap](#tilemap)
+- [Combined](#combined)
+
+## Tile
+
+Diese Klasse wird von [TileMap](#tilemap) aufgerufen, um die einzelnen Tiles zu erstellen.
+Sie nimmt einen Bildpfad, sowie x- und y-Koordinaten entgegen und generiert darauf basierend das Bild mit dem [Rect](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#tilemap).
+
+```python
+class Tile(pygame.sprite.Sprite):
+    """
+    Class to create a single tile with input image and coordinates.
+    """
+
+    def __init__(self, __image:str, __x, __y):
+        pygame.sprite.Sprite.__init__(self)
+        self.image = pygame.image.load(__image).convert()
+        self.rect = self.image.get_rect()
+        self.rect.x, self.rect.y = __x, __y
+```
+
+## TileMap
+
+Ließt die `level.csv` Dateien ein und wandelt sie in eine [Tile Map](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#tilemap) um.
+
+Zunächst nimmt die Klasse einen Dateipfad für die Leveldatei entgegen, sowie eine Liste mit Pfaden für Blocktexturen. Daraufhin ließt sie die Leveldatei ein.
+```python
+class TileMap(pygame.sprite.Sprite):
+    """
+    Class to create the tilemap with which other objects can interact.
+    """
+    
+    def __init__(self, __csvPath:str, tile_paths:list):
+        super().__init__()
+        self.__tiles = []    
+        self.__hurtMap = [] 
+        lst = self.readCSV( filePath = __csvPath)
+```
+Aus dieser Leveldatei, fügt sie jetzt mit Hilfe von [Tile()](#tile) für jede Zahl einen bestimmten Block ein. Dafür geht sie zeilen- und spaltenweise durch.
+```python
+        for column in range(len(lst)):
+            for row in range(len(lst[0])):
+                if lst[column][row] == "2": # dirt
+                   tile = Tile(tile_paths[0], row * 16, column * 16 )
+                   self.__tiles.append(tile)
+                if lst[column][row] == "3": # dirt
+                   tile = Tile(tile_paths[1], row * 16, column * 16 )
+                   self.__tiles.append(tile)
+                if lst[column][row] == "4": # spikes
+                   tile = Tile(tile_paths[2], row * 16, column * 16 )
+                   self.__hurtMap.append(tile.rect)
+                   self.__tiles.append(tile)
+                if lst[column][row] == "5": # dirt
+                   tile = Tile(tile_paths[3], row * 16, column * 16 )
+                   self.__tiles.append(tile)
+                if lst[column][row] == "6": # dirt
+                   tile = Tile(tile_paths[4], row * 16, column * 16 )
+                   self.__tiles.append(tile)
+                if lst[column][row] == "7": # dirt
+                   tile = Tile(tile_paths[5], row * 16, column * 16 )
+                   self.__tiles.append(tile)
+                if lst[column][row] == "8": # dirt
+                   tile = Tile(tile_paths[6], row * 16, column * 16 )
+                   self.__tiles.append(tile)
+                if lst[column][row] == "9": # dirt
+                   tile = Tile(tile_paths[7], row * 16, column * 16 )
+                   self.__tiles.append(tile)
+```
+Diese Liste aus Tiles werden nun mithilfe von [Combined()](#combined) zu einem Bild zusammengefasst.
+```python
+        __combined = Combined(self.__tiles)
+        self.image = __combined.image
+        self.rect = self.image.get_rect()
+```
+
+
+## Combined
+
+Erstellt aus einer Liste von einzelnen Tiles ein großes Bild.
+Verbindet zunächst alle [Rects](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#tilemap) mithilfe von [union_ip](https://www.pygame.org/docs/ref/rect.html#pygame.Rect.union_ip). Danach erstellt es ein durchsichtiges Bild, der gleichen Größe, wie alle verbundenen [Rects](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#tilemap). Auf dieses Bild werden nun alle Tiles raufgemalt. Das durchsichtige Bild ist nötig, da durch Luft, nicht jedes Tile ein farbiges Bild bekommt.
+
+```python
+class Combined(pygame.sprite.Sprite):
+    """
+    Class to combine different sprites.
+    """
+
+    def __init__(self, __spriteList:list):
+        super().__init__()
+        # Combine the rects of the separate sprites.
+        self.rect = __spriteList[0].rect.copy()
+        for __sprite in __spriteList[1:]:
+            self.rect.union_ip(__sprite.rect)
+
+        # Create a new transparent image with the combined size.
+        self.image = pygame.Surface(self.rect.size, pygame.SRCALPHA)
+
+        # Now blit all sprites onto the new surface.
+        for __sprite in __spriteList:
+            self.image.blit(__sprite.image, (__sprite.rect.x-self.rect.left,
+                                           __sprite.rect.y-self.rect.top))
+```
 
 # Inputs.py
 
