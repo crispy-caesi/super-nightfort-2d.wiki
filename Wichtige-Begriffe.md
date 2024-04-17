@@ -49,6 +49,7 @@ Eine `TileMap` (Plattenkarte) ist ein Prinzip, um Spiellevel bei 2D Spielen effi
 Hierbei wird das Level in eine Art Gitter oder verschiedene Raster aufgeteilt. So kann man speichereffizienter arbeiten, indem man nicht unbedingt gleich ein riesiges Bild laden muss, sondern viele kleine Teile hat, auch kann man so mit den einzelnen `Tiles` interagieren, statt nur ein großes Objekt zu haben.
 
 In unserem Fall ist ein Tile ein Block, z.B. ein Grasblock, für jedes `Tile` Gras wird einmal dieses Bild eingefügt:
+
 ![Grasblock](https://github.com/crispy-caesi/super-nightfort-2d/blob/main/sprites/blocks/grassland/sprite_0.png)
 
 

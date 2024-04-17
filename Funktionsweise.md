@@ -344,6 +344,39 @@ In der `Game.py` findet man die `Game` Klasse, welche die verschiedensten Teile 
 In der `__init__` werden zunächst ein paar Standartwerte für z. B. den Musik-Player, und die von der [Game Loop](#game-loop) übergebenen Werte gesetzt.
 
 Zusätzlich wird aber auch die [TileMap](#tilemap.py) geladen. 
+```python
+class Game():
+    """
+    Class that fuses all of the subparts together for the game to be playable.
+    """
+
+    def __init__(self, __screenResolution, __currentLevel, __background, __currentCharacterSkin, __death_path, __jump_path, __tiles_path:list):
+        pygame.mixer.pre_init(44100,16,3,4096)
+        pygame.init()
+        self.__screenResolution = __screenResolution
+        self.__tileMap = TileMap(__currentLevel,__tiles_path)
+        self.__hurtMap = self.__tileMap.getHurtMap()
+```
+Danach wird noch der [Player](#player) geladen, und alle Sprites werden in eine `__allSprites` Gruppe hinzugefügt, welche später genutzt wird, um alle Sprites auf dem Bildschirm zu malen. 
+```python
+        images = self.loadGIF(__currentCharacterSkin)
+        deathImages = self.loadGIF(__death_path)
+        jumpImgages = self.loadGIF(__jump_path)
+        self.__player = Player(images=images, deathImages= deathImages, jumpImages= jumpImgages)
+        self.__allSprites = pygame.sprite.Group()
+        self.__allSprites.add(self.__tileMap)
+
+        self.__allSprites.add(self.__player)
+        self.__allSprites.add(self.__player.verticalCollisionBox)
+        self.__allSprites.add(self.__player.horizontalCollisionBox)
+```
+Zuletzt wird noch das Hintergrundbild geladen und [KeyInput](#keyinput) geladen, um Tastatureingaben zu verarbeiten.
+```python
+        self.__background = pygame.image.load(__background).convert()
+        self.__background = pygame.transform.scale(self.__background,(self.__screenResolution))
+        self.__keyInput = KeyInput()
+        self.__clock = pygame.time.Clock()
+```
 
 # TileMap.py
 
@@ -445,7 +478,7 @@ Dafür greift sie auf die Core-Library (Standartmäßig installierte Bibliothek)
 ## Combined
 
 Erstellt aus einer Liste von einzelnen Tiles ein großes Bild.
-Verbindet zunächst alle [Rects](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#tilemap) mithilfe von [union_ip](https://www.pygame.org/docs/ref/rect.html#pygame.Rect.union_ip). Danach erstellt es ein durchsichtiges Bild, der gleichen Größe, wie alle verbundenen [Rects](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#tilemap). Auf dieses Bild werden nun alle Tiles raufgemalt. Das durchsichtige Bild ist nötig, da durch Luft, nicht jedes Tile ein farbiges Bild bekommt.
+Verbindet zunächst alle [Rects](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) mithilfe von [union_ip](https://www.pygame.org/docs/ref/rect.html#pygame.Rect.union_ip). Danach erstellt es ein durchsichtiges Bild, der gleichen Größe, wie alle verbundenen [Rects](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect). Auf dieses Bild werden nun alle Tiles raufgemalt. Das durchsichtige Bild ist nötig, da durch Luft, nicht jedes Tile ein farbiges Bild bekommt.
 
 ```python
 class Combined(pygame.sprite.Sprite):
@@ -470,7 +503,46 @@ class Combined(pygame.sprite.Sprite):
 ```
 
 # Inputs.py
+## KeyInputs
 
+# Player.py
 
+`Player.py` besteht aus zwei Klassen:
+- [Player()](#player), die Hauptklasse, welche alle Dinge die mit dem Spieler zu tun haben behandelt
+- [OffsetRect](#offsetrect), eine Hilfsklasse, welche Kollisions[rects](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) für [Player()](#player) generiert.
 
+## Player
 
+Die `Player()` Klasse verarbeitet die Bewegungen, Kolisionen, Animationen, sowie jegliche weiteren Attribute, welche der Spieler haben soll.
+
+Dazu werden zunächst eine Reihe von Variablen für Bewegung und Animation gesetzt. Das [Rect](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) des Spielers wird auch initialisiert. Für die Kollisionen werden 2 [OffsetRects](#offsetrect) erstellt, welche jeweils die horizontalen, beziehungsweise vertikalen Kollisionen behandeln. Zu guter letzt wird noch der Sprung Sound via [MusicController](#musiccontroller) initialisiert.
+
+## OffsetRect
+
+Hilfsklasse für [Player()](#player), welche die Kollisions[rects](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) generiert.
+
+Sie generiert grundsätzlich einfach ein [Rect](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect), mit einer [Mask](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) für die Kollisionen. Das [Rect](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) muss hier verkleinert werden, da sonst komisch aussehende Kollisionen entstehen würden wie in diesem Bild dargestellt:
+
+![Spieler mit Hitbox, welche Kollidiert, wo kein Körper ist](images/collisionhitbox.png)
+
+Das Argument der Farbe dient zu Debug Zwecken, welche es einem erlauben die Hitboxen farblich darzustellen wie hier zu sehen:
+
+![Eingefärbte Hitboxen im Spiel am Beispiel von Wu](images/wuHitboxColors.png)
+
+Dieses Feature kann eingeschaltet werden, indem man die letzte Zeile auskommentiert
+
+```python
+class OffsetRect(pygame.sprite.Sprite):
+    """
+    Class that generates collision checkboxes for player movement, input: player.
+    """
+
+    def __init__(self,color, __player):
+        pygame.sprite.Sprite.__init__(self)
+        self.image = pygame.Surface((__player.rect.w-20, __player.rect.h), pygame.SRCALPHA)# To reduce the hitbox by 20 to ensure proper collision detection for the player despite the animations (and avoid situations like getting caught on the arms).
+        self.rect = self.image.get_rect()
+        self.mask = pygame.mask.Mask((__player.rect.w-20, __player.rect.h), True)
+        self.rect.centerx, self.rect.centery = __player.rect.centerx, __player.rect.centery
+        self.__offset = pygame.Vector2(0, 0)
+        #self.image.fill(color=color) #Ability to color the offset rects for debugging purposes
+```
