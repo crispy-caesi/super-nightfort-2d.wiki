@@ -503,23 +503,76 @@ class Combined(pygame.sprite.Sprite):
 ```
 
 # Inputs.py
+
+`Inputs.py` besteht nur aus der Klasse [KeyInputs()](#keyinputs)
+
 ## KeyInputs
+
+Klasse, welche Tastatureingaben behandelt.
+
+
+
 
 # Player.py
 
 `Player.py` besteht aus zwei Klassen:
 - [Player()](#player), die Hauptklasse, welche alle Dinge die mit dem Spieler zu tun haben behandelt
-- [OffsetRect](#offsetrect), eine Hilfsklasse, welche Kollisions[rects](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) für [Player()](#player) generiert.
+- [OffsetRect](#offsetrect), eine Hilfsklasse, welche Kollisions[masks](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#mask) für [Player()](#player) generiert.
 
 ## Player
 
 Die `Player()` Klasse verarbeitet die Bewegungen, Kolisionen, Animationen, sowie jegliche weiteren Attribute, welche der Spieler haben soll.
 
 Dazu werden zunächst eine Reihe von Variablen für Bewegung und Animation gesetzt. Das [Rect](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) des Spielers wird auch initialisiert. Für die Kollisionen werden 2 [OffsetRects](#offsetrect) erstellt, welche jeweils die horizontalen, beziehungsweise vertikalen Kollisionen behandeln. Zu guter letzt wird noch der Sprung Sound via [MusicController](#musiccontroller) initialisiert.
+```python
+class Player(pygame.sprite.Sprite):
+    """
+    Class to handle the player and their attributes.
+    """
+
+    def __init__(self, images:list, deathImages:list, jumpImages:list):
+        pygame.sprite.Sprite.__init__(self)
+        self.__images = images
+        self.image = self.__images[1]
+        self.rect = self.image.get_rect()
+        # --- movement --- #
+        self.__horizontalCollisionBox, self.__verticalCollisionBox = OffsetRect((255,255,0),self), OffsetRect((255,0,0),self)
+        self.__isOnGround = False
+        self.__acceleration = 0                 # acceleration of the player (force with which the player moves)
+        self.__friction = -.05                  # deceleration to halt the player
+        self.__gravity = 1                      # mass of the player
+        self.__speed = pygame.math.Vector2(0,0) # speed of the player
+        # --- health --- #
+        self.__hurtMap = None
+        self.__health = 3
+
+        # --- animation --- #
+        self.__image_index_run = 0
+        self.__run_animation_index = 0
+
+        self.__jumpImages = jumpImages
+        self.__image_index_jump = 0
+        self.__jump_animation_index = 0
+        self.__jump_move_last_key = "right"
+
+
+        self.__deathImages = deathImages
+        self.__image_index_death = 0
+        self.__death_animation_index = 0
+
+        self.__isDead = False
+
+        #music bzw. sounds
+        self.__mcc = MusicController()
+        self.__mcc.initJumpSound("sprites/placeholder/soundsAndMusic/Jump.wav")
+```
+
+### horizontalMovement
+Setzt bei Tastatureingabe für laufen nach links/rechts (Pfeiltaste links, A/Pfeiltaste rechts, D) die Geschwindigkeit entsprechend.
 
 ## OffsetRect
 
-Hilfsklasse für [Player()](#player), welche die Kollisions[rects](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) generiert.
+Hilfsklasse für [Player()](#player), welche die Kollisions[masks](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#mask) generiert.
 
 Sie generiert grundsätzlich einfach ein [Rect](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect), mit einer [Mask](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) für die Kollisionen. Das [Rect](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) muss hier verkleinert werden, da sonst komisch aussehende Kollisionen entstehen würden wie in diesem Bild dargestellt:
 
@@ -546,3 +599,18 @@ class OffsetRect(pygame.sprite.Sprite):
         self.__offset = pygame.Vector2(0, 0)
         #self.image.fill(color=color) #Ability to color the offset rects for debugging purposes
 ```
+
+# Audio.py
+`MusicController.py` enthält 3 Klassen
+- [GameMusicController()](#gamemusiccontroller), welche die Musik des Spiels kontrolliert.
+- [MenuMusicController()](#menumusiccontroller), welche die Musik in den Menüs kontrolliert.
+- [JumpSound](#jumpsound), welcher den Sprung-Sound abspielt.
+
+## GameMusicController
+Die `GameMusicController()` Klasse kontrolliert die Musik im Spiel. Sie legt in ihrem Konstruktor den Pfad der Musik im Spiel fest, welche sie dann bei Spielstart starten kann, und am Ende wieder stoppen kann.
+
+## MenuMusicController
+Die `MenuMusicController()` Klasse kontrolliert die Musik in den Menüs. Sie legt in ihrem Konstruktor den Pfad der Musik im Menü fest, welche sie dann bei Programmstart starten, und sobald das Menü verlassen wird wieder stoppen kann.
+
+## JumpSound
+Ließt im Konstruktor den Dateipfad des Sprung-Sounds ein, welchen es dann mit [playJumpSound](#playjumpsound) abspielen kann. 

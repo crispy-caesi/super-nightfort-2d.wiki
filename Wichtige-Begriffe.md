@@ -52,4 +52,22 @@ In unserem Fall ist ein Tile ein Block, z.B. ein Grasblock, für jedes `Tile` Gr
 
 ![Grasblock](https://github.com/crispy-caesi/super-nightfort-2d/blob/main/sprites/blocks/grassland/sprite_0.png)
 
+# Mask
 
+Masks (Masken) werden für Kollision verwendet, in unserem Fall wird das in [verticalCollisionCheck()](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Funktionsweise#verticalcollisioncheck) getan. Dabei benutzen wir die Funktion [collide_mask](https://www.pygame.org/docs/ref/sprite.html#pygame.sprite.collide_mask), diese gibt `None` zurück, wenn keine Kollision vorliegt, sonst einen Punkt, so können wir erkennen, ob der Spieler mit etwas kollidiert.
+
+# Branches
+
+Eine Branch (Zweig) ist eine alternative Version der Codebase, welche zur gleichen Zeit mit einer anderen Branch existieren kann.
+Das kann man verschieden anwenden, man kann Versionen mit verschiedenen Features gleichzeitig haben. Man kann auch eine Branch haben, auf der nur stabile und getestete Features sind, während man auf einer anderen entwickelt.
+
+# Branch Protection Rules
+
+Man kann auf Github verschiedene `Branch Protection Rules` (Zweig Beschützungs Regeln) einrichten. So kann es zum Beispiel Sinn machen, niemanden direkt auf die `main` [Branch](#branch) pushen zu lassen, und nur Merges von anderen Branches, welche mindestens ein Review benötigen zuzulassen. So muss jeder eine neue Branch auf machen, wenn er ein neues Feature entwickeln will, und wenn er diese in `main` mergen will, muss zuerst mindestens eine andere Person sich den Code angucken, und den Merge zulassen. So kann man sicher gehen, dass nur geprüfter Code in der `main` [Branch](#branch) landet.
+
+# Merge Conflicts
+Wenn, seit dem man seinen Branch vom `main` erstellt hat, sich der Code im `main` geändert hat, kann es zu `Merge Conflicts` kommen.
+
+![Jason erstellt Branch, nachdem Frederick eine erstellt hat, nachdem Jason nach Fredericks Merge mergen will, kommt es zu einem Merge Konflikt](images/MergeConflict.svg)
+
+Wenn Jasons Branch einfach gemerged werden würde, würden Frederick's Änderungen einfach wieder überschrieben werden. Jetzt weiß git also nicht, welche Änderungen übernommen werden sollen, an diesem Punkt muss man manuell den einen Code in den anderen hineinarbeiten.
