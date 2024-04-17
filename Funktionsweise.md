@@ -376,7 +376,7 @@ class Tile(pygame.sprite.Sprite):
 
 Ließt die `level.csv` Dateien ein und wandelt sie in eine [Tile Map](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#tilemap) um.
 
-Zunächst nimmt die Klasse einen Dateipfad für die Leveldatei entgegen, sowie eine Liste mit Pfaden für Blocktexturen. Daraufhin ließt sie die Leveldatei ein.
+Zunächst nimmt die Klasse einen Dateipfad für die Leveldatei entgegen, sowie eine Liste mit Pfaden für Blocktexturen. Daraufhin ließt sie die Leveldatei mit Hilfe der [readCSV()](#readcsv) Funktion ein.
 ```python
 class TileMap(pygame.sprite.Sprite):
     """
@@ -425,7 +425,22 @@ Diese Liste aus Tiles werden nun mithilfe von [Combined()](#combined) zu einem B
         self.image = __combined.image
         self.rect = self.image.get_rect()
 ```
+### readcsv
 
+Die `readCSV()` Funktion hilft beim einlesen der CSV-Dateien.
+Dafür greift sie auf die Core-Library (Standartmäßig installierte Bibliothek) [csv](https://docs.python.org/3/library/csv.html) zurück, und implementiert etwas Error-Handling.
+```python
+    def readCSV(self, filePath:str)->list:
+        __data = [[]]
+        try:
+            __file = open(filePath, "r")  
+            __data = list(csv.reader(__file, delimiter=","))
+            __file.close()
+        except:
+            print("Can't read csv file")
+        
+        return __data
+```
 
 ## Combined
 
