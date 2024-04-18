@@ -504,11 +504,11 @@ class Combined(pygame.sprite.Sprite):
 
 # Inputs.py
 
-`Inputs.py` besteht nur aus der Klasse [KeyInputs()](#keyinputs)
+`Inputs.py` besteht nur aus der Klasse [KeyInputs()](#keyinput)
 
-## KeyInputs
+## KeyInput
 
-Klasse, welche Tastatureingaben behandelt.
+Klasse, welche Tastatureingaben und Maus-Clicks behandelt.
 Dafür setzt es zunächst die `pygame.event`s welche es empfängt auf `KEYUP` und `KEYDOWN`, also loslassen, und drücken von Tasten. Anschließend werden die verschiedenen Variablen für die Tastendrucke. 
 
 ```python
@@ -579,7 +579,45 @@ Dann überprüft sie die verschiedenen Tasten, ob sie losgelassen wurden
                 elif event.key == pygame.K_ESCAPE:
                     self.__keyescape = False
 ```
-Nach den 
+Nach den Tastatureingaben kommen die Maus-Clicks, diese sind wieder in `MOUSEBUTTONDOWN` und `MOUSEBUTTONUP` getrennt. Die weiteren Zeilen können auskommentiert werden, wenn man weitere Clicks einbauen will.
+```python
+            # special event handler for mouse input // activates on press
+            if event.type == pygame.MOUSEBUTTONDOWN:
+
+                # list of activatable mouse button presses
+                if event.button == 1:
+                    self.__keymouseleft = True
+                """
+                elif event.button == 2:
+                    middle mouse button
+                    
+                elif event.button == 3:
+                    right mouse button
+                    
+                elif event.button == 4:
+                    mouse wheel up
+                    
+                elif event.button == 5:
+                    mouse wheel down
+                """
+            # special event handler for mouse input // activates on release
+            if event.type == pygame.MOUSEBUTTONUP:
+
+                # list of activatable mouse button releases
+                if event.button == 1:
+                    self.__keymouseleft = False
+                """
+                elif event.button == 2:
+                    middle mouse button
+                elif event.button == 3:
+                    right mouse button
+                elif event.button == 4:
+                    mouse wheel up
+                elif event.button == 5:
+                    mouse wheel down
+                """
+```
+
 
 # Player.py
 
@@ -591,7 +629,7 @@ Nach den
 
 Die `Player()` Klasse verarbeitet die Bewegungen, Kolisionen, Animationen, sowie jegliche weiteren Attribute, welche der Spieler haben soll.
 
-Dazu werden zunächst eine Reihe von Variablen für Bewegung und Animation gesetzt. Das [Rect](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) des Spielers wird auch initialisiert. Für die Kollisionen werden 2 [OffsetRects](#offsetrect) erstellt, welche jeweils die horizontalen, beziehungsweise vertikalen Kollisionen behandeln. Zu guter letzt wird noch der Sprung Sound via [MusicController](#musiccontroller) initialisiert.
+Dazu werden zunächst eine Reihe von Variablen für Bewegung und Animation gesetzt. Das [Rect](https://github.com/crispy-caesi/super-nightfort-2d/wiki/Wichtige-Begriffe#rect) des Spielers wird auch initialisiert. Für die Kollisionen werden 2 [OffsetRects](#offsetrect) erstellt, welche jeweils die horizontalen, beziehungsweise vertikalen Kollisionen behandeln. Zu guter letzt wird noch der Sprung Sound via [JumpSound](#jumpsound) initialisiert.
 ```python
 class Player(pygame.sprite.Sprite):
     """
@@ -601,7 +639,7 @@ class Player(pygame.sprite.Sprite):
     def __init__(self, images:list, deathImages:list, jumpImages:list):
         pygame.sprite.Sprite.__init__(self)
         self.__images = images
-        self.image = self.__images[1]
+        self.image = self.__images[0]
         self.rect = self.image.get_rect()
         # --- movement --- #
         self.__horizontalCollisionBox, self.__verticalCollisionBox = OffsetRect((255,255,0),self), OffsetRect((255,0,0),self)
@@ -631,12 +669,41 @@ class Player(pygame.sprite.Sprite):
         self.__isDead = False
 
         #music bzw. sounds
-        self.__mcc = MusicController()
-        self.__mcc.initJumpSound("sprites/placeholder/soundsAndMusic/Jump.wav")
+        self.__soundController = GameSounds("sprites/placeholder/soundsAndMusic/Jump.wav")
+        self.__win = False
 ```
 
 ### horizontalMovement
-Setzt bei Tastatureingabe für laufen nach links/rechts (Pfeiltaste links, A/Pfeiltaste rechts, D) die Geschwindigkeit entsprechend.
+Setzt bei Tastatureingabe für laufen nach links/rechts (Pfeiltaste links, A/Pfeiltaste rechts, D), welche von [KeyInputs](#keyinput) gegeben wird, die Geschwindigkeit entsprechend. Außerdem setzt es 2 Variablen für die Animation. `run_animation_index` ist ein Index, welcher den Fortschritt der Laufanimation bestimmt, welcher später von [runAnimation()](#runanimation) gebraucht wird. `jump_move_last_key` wird gesetzt, damit [jumpAnimation()](#jumpanimation) weiß, in welche Richtung die Sprite beim Sprung gucken soll. 
+```python
+# ============== horizontal player movement ============== #
+
+    def horizontalMovement(self, __keyInput, __tileMap):
+        """
+        Method to handle horizontal movement of the player.
+        """ 
+
+        self.__acceleration = 0
+
+        if __keyInput.keyleft:
+            self.__acceleration -= .3
+            if self.__run_animation_index == 5:
+                self.run_animation("left")
+                self.__run_animation_index = 0
+
+            self.__jump_move_last_key = "left"
+            self.__run_animation_index += 1
+
+        if __keyInput.keyright:
+            self.__acceleration += .3
+            if self.__run_animation_index == 5:
+                self.run_animation("right")
+                self.__run_animation_index = 0
+
+            self.__run_animation_index += 1
+            self.__jump_move_last_key = "right"
+```
+
 
 ## OffsetRect
 
@@ -669,16 +736,72 @@ class OffsetRect(pygame.sprite.Sprite):
 ```
 
 # Audio.py
-`MusicController.py` enthält 3 Klassen
+`Audio.py` enthält 3 Klassen
 - [GameMusicController()](#gamemusiccontroller), welche die Musik des Spiels kontrolliert.
 - [MenuMusicController()](#menumusiccontroller), welche die Musik in den Menüs kontrolliert.
-- [JumpSound](#jumpsound), welcher den Sprung-Sound abspielt.
-
+- [GameSounds](#GameSounds), welche die Soundeffekte im Spiel ausgeben kann.
 ## GameMusicController
-Die `GameMusicController()` Klasse kontrolliert die Musik im Spiel. Sie legt in ihrem Konstruktor den Pfad der Musik im Spiel fest, welche sie dann bei Spielstart starten kann, und am Ende wieder stoppen kann.
+Die `GameMusicController()` Klasse kontrolliert die Musik im Spiel. 
+Sie legt in ihrem Konstruktor den Pfad der Musik im Spiel fest, welche sie dann bei Spielstart in [Game()](#game) mit einem undendlichen Loop starten kann, und am Ende wieder stoppen kann.
+
+```python
+class GameMusicController():
+    """
+    Class handling the music in the game, allows to start and stop the music, constructor takes background music file path as an argument. 
+    """
+
+    def __init__(self, musicFilePath :str):
+        self.__backgroundMusic = pygame.mixer.Sound(musicFilePath)
+
+    def play(self):
+        """
+        Play set background music indefinitely
+        """
+        self.__backgroundMusic.play(loops=-1)    # loops=-1 -> loops indefinitely
+
+    def stop(self):
+        """
+        Stops playing background music
+        """
+        self.__backgroundMusic.stop()
+```
 
 ## MenuMusicController
-Die `MenuMusicController()` Klasse kontrolliert die Musik in den Menüs. Sie legt in ihrem Konstruktor den Pfad der Musik im Menü fest, welche sie dann bei Programmstart starten, und sobald das Menü verlassen wird wieder stoppen kann.
+Die `MenuMusicController()` Klasse kontrolliert die Musik in den Menüs. Sie legt in ihrem Konstruktor den Pfad der Musik im Menü fest, welche sie dann bei Programmstart in einem unendlichen Loop starten, und sobald das Menü verlassen wird wieder stoppen kann.
+```python
+class MenuMusicController():
+    """
+    Class handling the music in the menus, allows to start and stop the music, constructor takes background music file path as an argument. 
+    """
+    def __init__(self, musicFilePath :str):
+        self.__backgroundMusic = pygame.mixer.Sound(musicFilePath)
 
-## JumpSound
-Ließt im Konstruktor den Dateipfad des Sprung-Sounds ein, welchen es dann mit [playJumpSound](#playjumpsound) abspielen kann. 
+    def play(self):
+        """
+        Play set background music indefinitely
+        """
+        self.__backgroundMusic.play(loops=-1)    # loops=-1 -> loops indefinitely
+    def stop(self):
+        """
+        Stops playing background music
+        """
+        self.__backgroundMusic.stop()
+```
+
+## GameSounds
+Ließt im Konstruktor die Dateipfade der Sounds, welche es dann z. B. mit [playJumpSound](#playjumpsound) abspielen kann. Momentan gibt es nur den JumpSound, jedoch ist die Klasse für jegliche Sounds vorgesehen wie z. B. auch spätere Hit Sounds.
+
+```python
+class GameSounds():
+    """
+    Class handling all sound effects played ingame, constructor takes sound effect file path as an argument.
+    """
+    def __init__(self, jumpSoundFilePath :str):
+        self.__jumpSound = pygame.mixer.Sound(jumpSoundFilePath)
+
+    def playJumpSound(self):
+        """
+        Plays jump sound once
+        """
+        self.__jumpSound.play()
+```
