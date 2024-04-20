@@ -44,6 +44,10 @@ Der `Character State` beschreibt in unserem Fall, in welchem Zustand der Charakt
 |Springen|`character`_jump.gif|
 |Sterben|`character`_death.gif|
 
+# Sprite
+## Sprite-Begriff
+Ein `Sprite` ist einfach ein Bild für einen bestimmten Teil von einem Spiel, zum Beispiel ein Block, oder eine [Character State](#character-states).
+
 # TileMap
 Eine `TileMap` (Plattenkarte) ist ein Prinzip, um Spiellevel bei 2D Spielen effizienter zu speichern.
 Hierbei wird das Level in eine Art Gitter oder verschiedene Raster aufgeteilt. So kann man speichereffizienter arbeiten, indem man nicht unbedingt gleich ein riesiges Bild laden muss, sondern viele kleine Teile hat, auch kann man so mit den einzelnen `Tiles` interagieren, statt nur ein großes Objekt zu haben.
