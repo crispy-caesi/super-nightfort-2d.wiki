@@ -1,3 +1,24 @@
+# Properties
+`Properties` sind ein alternativer Weg, getter und setter zu machen.
+Statt
+```python
+getVariable()->type:
+   return self.__variable
+setVariable(variable :type):
+   self.__variable = variable
+```
+schreibt man
+```python
+@property
+def variable()->type:
+   return self.__variable
+@variable.setter
+def variable(variable :type):
+   self.__variable = variable
+```
+
+Der Unterschied ist, dass man auf `Properties` ohne Klammern zugreifen kann, also einfach `class.value` zum getten und `class.value = value` zum setten.
+
 # Rect
 Rect - Rectangle (Rechteck)
 
