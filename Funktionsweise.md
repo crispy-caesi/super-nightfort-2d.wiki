@@ -1,4 +1,8 @@
-# Run.py
+# UML-Diagramm
+![UML-Diagramm](images/snf2.png)
+Aggregationen von externen Klassen wurden nicht dargestellt, da die externen Klassen zum Einen in C geschrieben sind, was die Klassenstruktur verändert, und sie außerdem durch ihre Vielzahl das Diagramm noch unübersichtlicher gemacht hätten. Wenn das Diagramm noch unübersichtlicher wäre, könnte man es kaum noch nutzen, was wir nicht wollten.
+
+# run.py
 Das Spiel basiert auf Loops (Schleifen), diese werden in `Run.py` aufgerufen. 
 ```python
 while True:
