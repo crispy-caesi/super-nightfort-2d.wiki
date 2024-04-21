@@ -1,6 +1,6 @@
-<mxfile host="Electron" modified="2024-04-21T17:24:56.592Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.2.5 Chrome/120.0.6099.291 Electron/28.3.1 Safari/537.36" etag="MLlg_PlOw4a5otTBhhkT" version="24.2.5" type="device">
+<mxfile host="Electron" modified="2024-04-21T21:55:20.697Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.1.0 Chrome/120.0.6099.291 Electron/28.2.10 Safari/537.36" etag="pl_v77CeAtOmChirGduW" version="24.1.0" type="device">
   <diagram name="Page-1" id="unX7XMkUimeIlAsdhxgY">
-    <mxGraphModel dx="2780" dy="2926" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" background="#1A1A1A" math="0" shadow="0">
+    <mxGraphModel dx="1030" dy="2104" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" background="#1A1A1A" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -454,6 +454,14 @@
         <mxCell id="tEuPjI8sFQWY4OGtGp-s-196" value="+ image() :pygame.surface.Surface" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;" parent="tEuPjI8sFQWY4OGtGp-s-158" vertex="1">
           <mxGeometry y="156" width="210" height="26" as="geometry" />
         </mxCell>
+        <mxCell id="7p9ZykjGHD0whIJNodix-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="tEuPjI8sFQWY4OGtGp-s-165" target="tEuPjI8sFQWY4OGtGp-s-178">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1351" y="-320" />
+              <mxPoint x="1351" y="-851" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
         <mxCell id="tEuPjI8sFQWY4OGtGp-s-165" value="TileMap" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;spacingLeft=4;spacingRight=4;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=none;gradientColor=none;" parent="1" vertex="1">
           <mxGeometry x="1090" y="-456" width="230" height="272" as="geometry" />
         </mxCell>
@@ -795,6 +803,25 @@
         </mxCell>
         <mxCell id="wW-vQ-nmXDX9QFaewSiF-59" value="1" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;" parent="wW-vQ-nmXDX9QFaewSiF-57" connectable="0" vertex="1">
           <mxGeometry x="1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7p9ZykjGHD0whIJNodix-1" value="Relation" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="tEuPjI8sFQWY4OGtGp-s-165" target="tEuPjI8sFQWY4OGtGp-s-158">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260" y="-658" as="sourcePoint" />
+            <mxPoint x="1420" y="-658" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="891" y="-320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7p9ZykjGHD0whIJNodix-2" value="0..n" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;" connectable="0" vertex="1" parent="7p9ZykjGHD0whIJNodix-1">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="-26" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7p9ZykjGHD0whIJNodix-3" value="1" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;" connectable="0" vertex="1" parent="7p9ZykjGHD0whIJNodix-1">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="-10" y="7" as="offset" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
